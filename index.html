@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       SECTION: HEAD / SEO / META / FAVICON
+       UPDATE THESE VALUES MANUALLY BEFORE GOING LIVE
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- TAB TITLE - Change this -->
+  <title>Your Company Name | Professional Websites for Your Business</title>
+  
+  <!-- SEO META TAGS - Update all of these -->
+  <meta name="description" content="Professional websites built for tradesmen and business owners. Fast, clear, and easy to use. Get your website in days, not weeks.">
+  <meta name="keywords" content="website for trades, business website, professional website, website builder for older adults, simple website, trade website USA">
+  <meta name="author" content="Your Company Name">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Social Sharing - Update these -->
+  <meta property="og:title" content="Your Company Name | Professional Websites">
+  <meta property="og:description" content="Professional websites built for tradesmen and business owners. Fast, clear, and easy to use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:image" content="https://yourdomain.com/og-image.jpg">
+  
+  <!-- FAVICON - Replace the href with your own favicon path or URL -->
+  <!-- Put your favicon.ico or favicon.png in the same folder, or use a full URL -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  
+  <!-- Fonts: System fonts first for speed + large readable fallbacks for 65+ audience -->
+  <style>
+    /* ============================================================
+       SECTION: CSS VARIABLES & GLOBAL STYLES
+       Color palette and base typography optimized for legibility (65+ audience)
+       ============================================================ */
+    :root {
+      --bg: #FAF7F2;
+      --text: #1D1D1F;
+      --primary: #0B74DE;
+      --primary-hover: #0960b8;
+      --secondary: #16A34A;
+      --dark: #0C0C0C;
+      --white: #FFFFFF;
+      --gray-light: #F0EDE8;
+      --gray-mid: #6B6B6F;
+      --border: #E5E2DC;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --max-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px; /* Larger base for 65+ legibility */
+    }
+    
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Large readable headings */
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.2; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.25; }
+    h3 { font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 600; line-height: 1.3; }
+    p  { font-size: 1.1rem; line-height: 1.65; }
+
+    /* Primary CTA Button - high contrast, large touch target */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 12px;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 56px; /* Large touch target for older users */
+      text-align: center;
+    }
+    .btn:hover, .btn:focus {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* ============================================================
+       SECTION PADDING CONTROLS (easy per-section adjust)
+       Change the values below for each section.
+       Desktop uses the base value; mobile uses the @media override.
+       ============================================================ */
+    .section {
+      padding: 80px 0; /* DESKTOP: top + bottom padding for generic .section */
+    }
+    @media (max-width: 768px) {
+      .section { padding: 56px 0; } /* MOBILE: top + bottom padding for generic .section */
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 { margin-bottom: 12px; }
+    .section-header p { color: var(--gray-mid); max-width: 600px; margin: 0 auto; }
+
+    /* Visually hidden but kept in DOM for SEO / screen readers / metadata */
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    /* ============================================================
+       SECTION: HEADER / NAVIGATION
+       Floating on desktop, standard sticky header + hamburger on mobile
+       ============================================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .header.scrolled { box-shadow: var(--shadow); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      gap: 20px;
+    }
+
+    /* Logo / Company name - UPDATE logo src and company name */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    /* Placeholder logo circle when no image */
+    .logo-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Desktop Nav */
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-desktop a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--text);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-desktop a:hover {
+      background: var(--gray-light);
+      color: var(--primary);
+    }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      min-width: 48px;
+      min-height: 48px;
+      justify-content: center;
+      align-items: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: 0.25s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile dropdown menu */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 20px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1.15rem;
+      font-weight: 500;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--primary); }
+
+    @media (max-width: 900px) {
+      .nav-desktop { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ============================================================
+       SECTION: HERO
+       Full-viewport background video/gif with overlay content
+       Desktop + Mobile video sources (UPDATE the URLs)
+       Auto-pauses when scrolled halfway out of view
+       PADDING: hero uses min-height instead of padding; content padding below
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* Overlay for text readability */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--white);
+      padding: 120px 24px 80px; /* DESKTOP/MOBILE content padding inside hero */
+      max-width: 800px;
+    }
+    .hero-content h1 {
+      margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-bottom: 32px;
+      opacity: 0.95;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    }
+    .hero-content .btn {
+      font-size: 1.2rem;
+      padding: 18px 40px;
+      min-height: 60px;
+    }
+
+    /* Hide mobile video on desktop and vice versa */
+    .hero-video-desktop { display: block; }
+    .hero-video-mobile { display: none; }
+    @media (max-width: 768px) {
+      .hero-video-desktop { display: none; }
+      .hero-video-mobile { display: block; }
+      .hero-content { padding: 100px 20px 60px; } /* MOBILE: hero content padding */
+    }
+
+    /* ============================================================
+       SECTION: SAMPLES
+       Two rows of horizontally scrolling GIFs driven by page scroll
+       Background #0C0C0C
+       PADDING CONTROLS: adjust .samples padding below
+       ============================================================ */
+    .samples {
+      background: var(--dark);
+      padding: 96px 0 40px; /* DESKTOP: top / bottom padding for Samples */
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .samples { padding-top: 128px; } }
+    @media (min-width: 768px) { .samples { padding-top: 160px; } }
+    @media (max-width: 768px) {
+      .samples { padding: 64px 0 32px; } /* MOBILE: top / bottom padding for Samples */
+    }
+
+    .samples-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+    .samples-header h2 { color: var(--white); }
+    .samples-header p { color: rgba(255,255,255,0.7); }
+
+    .samples-row {
+      display: flex;
+      gap: 12px; /* gap-3 */
+      will-change: transform;
+      margin-bottom: 12px;
+    }
+    .samples-row:last-child { margin-bottom: 0; }
+
+    .sample-tile {
+      flex-shrink: 0;
+      width: 420px;
+      height: 270px;
+      border-radius: 16px; /* rounded-2xl */
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+    .sample-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 500px) {
+      .sample-tile {
+        width: 300px;
+        height: 193px;
+      }
+    }
+
+    /* ============================================================
+       SECTION: PRODUCT / SERVICES (Alternating Feature Sections)
+       5 blocks: image + text alternating left/right
+       On mobile: image always on top
+       Light scroll-in animation for images (desktop)
+       PADDING CONTROLS: .product-section and .product-block
+       ============================================================ */
+    .product-section {
+      padding-top: 40px;    /* DESKTOP: top padding for Product section */
+      padding-bottom: 0;    /* DESKTOP: bottom padding for Product section */
+    }
+    @media (max-width: 768px) {
+      .product-section {
+        padding-top: 32px;  /* MOBILE: top padding for Product section */
+        padding-bottom: 0;  /* MOBILE: bottom padding for Product section */
+      }
+    }
+
+    .product-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 0; /* DESKTOP: vertical padding between each product block */
+      border-bottom: 1px solid var(--border);
+    }
+    .product-block:last-of-type { border-bottom: none; }
+    
+    .product-block.reverse .product-image { order: 2; }
+    .product-block.reverse .product-text { order: 1; }
+
+    .product-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--gray-light);
+      aspect-ratio: 4/3;
+      /* Light entrance animation (very low cost) */
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+      will-change: opacity, transform;
+    }
+    .product-image.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-text h3 { margin-bottom: 8px; }
+    .product-text .subhead {
+      font-size: 1.15rem;
+      color: var(--gray-mid);
+      margin-bottom: 24px;
+    }
+    .feature-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .feature-list .emoji {
+      flex-shrink: 0;
+      font-size: 1.3rem;
+      line-height: 1.4;
+    }
+    .feature-list .feature-body strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .feature-list .feature-body span {
+      color: var(--gray-mid);
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 800px) {
+      .product-block {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0; /* MOBILE: vertical padding between each product block */
+      }
+      .product-block.reverse .product-image,
+      .product-block.reverse .product-text,
+      .product-block .product-image,
+      .product-block .product-text {
+        order: unset;
+      }
+      /* On mobile image always first */
+      .product-image { order: -1 !important; }
+      /* Keep animation very light on mobile too */
+      .product-image {
+        transform: translateY(12px);
+        transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+      }
+    }
+
+    /* ============================================================
+       SECTION: BEFORE & AFTER (not in menu)
+       Drag-to-compare slider, centered
+       PADDING CONTROLS below
+       ============================================================ */
+    .before-after {
+      padding: 80px 0 40px; /* DESKTOP: top / bottom padding for Before & After */
+      background: var(--bg);
+    }
+    @media (max-width: 768px) {
+      .before-after { padding: 56px 0 32px; } /* MOBILE: top / bottom padding for Before & After */
+    }
+    .before-after-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .ba-wrapper {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      user-select: none;
+      aspect-ratio: 16/10;
+      background: #ddd;
+      touch-action: none;
+    }
+    .ba-after, .ba-before {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ba-after img, .ba-before img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-before {
+      width: 50%; /* initial position */
+      border-right: 3px solid white;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 48px;
+      margin-left: -24px;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .ba-handle-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .ba-label {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      z-index: 4;
+    }
+    .ba-label-before { left: 16px; }
+    .ba-label-after { right: 16px; }
+
+    /* ============================================================
+       SECTION: TICKER (horizontal scrolling text)
+       Easy to change speed and gap in CSS variables below
+       PADDING: fixed small band
+       ============================================================ */
+    .ticker-section {
+      background: var(--dark);
+      padding: 18px 0; /* DESKTOP + MOBILE: ticker vertical padding */
+      overflow: hidden;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 40s linear infinite; /* CHANGE SPEED HERE (higher = slower) */
+    }
+    .ticker-item {
+      flex-shrink: 0;
+      white-space: nowrap;
+      color: rgba(255,255,255,0.9);
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 0 48px; /* CHANGE DISTANCE BETWEEN ITEMS HERE */
+    }
+    .ticker-item span {
+      color: var(--secondary);
+      margin-right: 8px;
+    }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTION: SHORT-CTA (High CRO call to action)
+       Redesigned card style with border + limited-time badge
+       PADDING CONTROLS below
+       ============================================================ */
+    .short-cta {
+      background: var(--white);
+      padding: 80px 20px; /* DESKTOP: top / bottom padding for Short-CTA */
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .short-cta { padding: 56px 16px; } /* MOBILE: top / bottom padding for Short-CTA */
+    }
+    .short-cta-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: #F8F6F2;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      padding: 56px 40px 48px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+    @media (max-width: 768px) {
+      .short-cta-inner {
+        padding: 48px 20px 36px;
+        border-radius: 20px;
+        border-width: 3px;
+      }
+    }
+    .short-cta-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--secondary);
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 22px;
+      border-bottom-left-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .short-cta h2 {
+      margin-bottom: 20px;
+      color: var(--text);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .short-cta .offer {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 500;
+      margin-bottom: 28px;
+      color: #3a3a3e;
+      line-height: 1.5;
+    }
+    .short-cta .btn {
+      background: var(--primary);
+      color: var(--white);
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      font-weight: 800;
+      padding: 18px 40px;
+      min-height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(11, 116, 222, 0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 420px;
+    }
+    .short-cta .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(11, 116, 222, 0.4);
+    }
+    @media (min-width: 768px) {
+      .short-cta .btn { width: auto; }
+    }
+    .short-cta .trust {
+      margin-top: 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .short-cta .trust .lock {
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    /* ============================================================
+       SECTION: TESTIMONIALS
+       Auto-sliding carousel, 3 visible, advances every 3s
+       PADDING CONTROLS below
+       ============================================================ */
+    .testimonials {
+      background: var(--bg);
+      padding: 80px 0; /* DESKTOP: top / bottom padding for Testimonials */
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .testimonials { padding: 56px 0; } /* MOBILE: top / bottom padding for Testimonials */
+    }
+    .testimonial-viewport {
+      overflow: hidden;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .testimonial-track {
+      display: flex;
+      gap: 24px; /* CHANGE DISTANCE BETWEEN CARDS HERE */
+      transition: transform 0.5s ease;
+    }
+    .testimonial-card {
+      flex: 0 0 calc(33.333% - 16px);
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      min-width: 280px;
+    }
+    .testimonial-stars {
+      color: #F59E0B;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .testimonial-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--gray-light);
+    }
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .testimonial-role {
+      font-size: 0.9rem;
+      color: var(--gray-mid);
+    }
+
+    @media (max-width: 900px) {
+      .testimonial-card { flex: 0 0 calc(50% - 12px); }
+    }
+    @media (max-width: 600px) {
+      .testimonial-card { flex: 0 0 85%; }
+    }
+
+    /* ============================================================
+       SECTION: AUDIENCE
+       Two-row looping carousels (top left, bottom right)
+       PADDING CONTROLS below
+       ============================================================ */
+    .audience {
+      background: var(--gray-light);
+      padding: 80px 0; /* DESKTOP: top / bottom padding for Audience */
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .audience { padding: 56px 0; } /* MOBILE: top / bottom padding for Audience */
+    }
+    .audience-row {
+      display: flex;
+      gap: 20px; /* CHANGE DISTANCE BETWEEN ITEMS HERE */
+      margin-bottom: 20px;
+      width: max-content;
+    }
+    .audience-row:last-child { margin-bottom: 0; }
+
+    /* Top row slides left, bottom slides right - change duration to adjust speed */
+    .audience-row-top {
+      animation: audience-left 30s linear infinite; /* CHANGE SPEED HERE */
+    }
+    .audience-row-bottom {
+      animation: audience-right 30s linear infinite; /* CHANGE SPEED HERE */
+    }
+
+    @keyframes audience-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes audience-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .audience-item {
+      flex-shrink: 0;
+      width: 220px;
+      text-align: center;
+    }
+    .audience-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #ddd;
+      margin-bottom: 10px;
+    }
+    .audience-item .label {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      background: white;
+      padding: 10px 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    @media (max-width: 500px) {
+      .audience-item { width: 160px; }
+      .audience-item img { height: 120px; }
+    }
+
+    /* ============================================================
+       SECTION: ABOUT US (Where we're headed - timeline style)
+       Matches the reference image: NOW / NEXT / THEN
+       Centered, readable sizes for 65+ audience
+       PADDING CONTROLS below
+       ============================================================ */
+    .about {
+      background: var(--dark);
+      padding: 96px 0; /* DESKTOP: top / bottom padding for About */
+      color: var(--white);
+    }
+    @media (max-width: 768px) {
+      .about { padding: 64px 0; } /* MOBILE: top / bottom padding for About */
+    }
+    .about .section-header h2 {
+      color: var(--white);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+    }
+    .about .section-header h2 .accent {
+      color: #E8A838; /* gold accent matching reference */
+    }
+    .about-timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 28px;
+    }
+    /* Vertical line */
+    .about-timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, #3B82F6 0%, rgba(255,255,255,0.15) 100%);
+      border-radius: 2px;
+    }
+    .about-step-item {
+      position: relative;
+      margin-bottom: 48px;
+      padding-left: 20px;
+    }
+    .about-step-item:last-child { margin-bottom: 0; }
+    .about-step-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+    .about-step-item.is-now .about-step-label {
+      color: #3B82F6;
+    }
+    .about-step-title {
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .about-step-desc {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+    }
+    @media (max-width: 600px) {
+      .about-timeline { padding-left: 22px; }
+      .about-step-item { margin-bottom: 40px; padding-left: 16px; }
+      .about-step-desc { font-size: 1.05rem; }
+    }
+
+    /* ============================================================
+       SECTION: FAQ
+       Accordion - only one open at a time
+       PADDING CONTROLS below
+       ============================================================ */
+    .faq {
+      background: var(--gray-light);
+      padding: 80px 0; /* DESKTOP: top / bottom padding for FAQ */
+    }
+    @media (max-width: 768px) {
+      .faq { padding: 56px 0; } /* MOBILE: top / bottom padding for FAQ */
+    }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--text);
+      min-height: 64px;
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--primary);
+      color: white;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 1.05rem;
+      color: var(--gray-mid);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SECTION: CONTACT US (second high-CRO CTA style)
+       PADDING CONTROLS below
+       ============================================================ */
+    .contact-cta {
+      background: var(--dark);
+      color: white;
+      padding: 80px 20px; /* DESKTOP: top / bottom padding for Contact */
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .contact-cta { padding: 56px 16px; } /* MOBILE: top / bottom padding for Contact */
+    }
+    .contact-cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .contact-cta h2 {
+      color: white;
+      margin-bottom: 16px;
+    }
+    .contact-cta p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+    .contact-cta .highlight {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin-bottom: 28px;
+    }
+    .contact-cta .btn {
+      font-size: 1.25rem;
+      padding: 18px 44px;
+      min-height: 64px;
+    }
+    .contact-cta .small-note {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      opacity: 0.75;
+    }
+
+    /* ============================================================
+       SECTION: FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .footer-logo img,
+    .footer-logo .logo-placeholder {
+      width: 36px;
+      height: 36px;
+    }
+    .footer-email-btn {
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .footer-email-btn:hover { background: var(--primary-hover); }
+
+    /* Utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SECTION: HEADER / NAV
+       UPDATE: Company name, logo image src
+       ============================================================ -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Home">
+        <!-- UPDATE: Replace with your logo image, or keep the placeholder -->
+        <!-- <img src="logo.png" alt="Company Logo"> -->
+        <div class="logo-placeholder">YC</div>
+        <span><!-- UPDATE COMPANY NAME -->Your Company</span>
+      </a>
+
+      <!-- Desktop menu -->
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#samples">Samples</a>
+        <a href="#product">Product</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#audience">Audience</a>
+        <a href="#about">About Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+      <a href="#samples">Samples</a>
+      <a href="#product">Product</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#audience">Audience</a>
+      <a href="#about">About Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       SECTION: HERO
+       UPDATE: Desktop video/gif URL, Mobile video/gif URL
+       Headline + subtext are visually hidden (kept for SEO/metadata)
+       CTA button removed as requested
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- 
+      DESKTOP BACKGROUND MEDIA
+      Replace the src below with your desktop video or GIF URL.
+      For video use <video>, for GIF use <img>.
+      Currently using a sample GIF as placeholder.
+    -->
+    <img 
+      class="hero-media hero-video-desktop" 
+      src="https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif" 
+      alt=""
+      id="hero-desktop"
+    >
+    <!-- 
+      MOBILE BACKGROUND MEDIA
+      Replace the src below with your mobile-aspect video or GIF URL.
+    -->
+    <img 
+      class="hero-media hero-video-mobile" 
+      src="https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif" 
+      alt=""
+      id="hero-mobile"
+    >
+
+    <!-- Optional: If you switch to real <video> tags later, use something like:
+    <video class="hero-media hero-video-desktop" autoplay muted loop playsinline id="hero-desktop-video">
+      <source src="YOUR_DESKTOP_VIDEO.mp4" type="video/mp4">
+    </video>
+    <video class="hero-media hero-video-mobile" autoplay muted loop playsinline id="hero-mobile-video">
+      <source src="YOUR_MOBILE_VIDEO.mp4" type="video/mp4">
+    </video>
+    -->
+
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <!-- 
+        HERO TEXT KEPT IN CODE FOR SEO / METADATA
+        Visually hidden from visitors (class="visually-hidden")
+        UPDATE these strings if you want different meta content
+      -->
+      <h1 class="visually-hidden">Professional Websites Built for Real Businesses</h1>
+      <p class="visually-hidden">Clear. Fast. Easy to use. We build websites that work for you — without the jargon or the wait.</p>
+      <!-- CTA button removed as requested -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: SAMPLES
+       Two scroll-driven horizontal rows of GIFs
+       Images tripled for seamless loop
+       ============================================================ -->
+  <section class="samples" id="samples">
+    <div class="samples-header">
+      <h2>Recent Work Samples</h2>
+      <p>A quick look at the kind of sites we build</p>
+    </div>
+
+    <!-- ROW 1: first 11 images, tripled, moves RIGHT on scroll -->
+    <div class="samples-row" id="samples-row-1">
+      <!-- Set 1 -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif" alt="Sample site 1" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif" alt="Sample site 2" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif" alt="Sample site 3" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif" alt="Sample site 4" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif" alt="Sample site 5" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif" alt="Sample site 6" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif" alt="Sample site 7" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif" alt="Sample site 8" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif" alt="Sample site 9" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif" alt="Sample site 10" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif" alt="Sample site 11" loading="lazy"></div>
+      <!-- Set 2 (duplicate for seamless) -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif" alt="" loading="lazy"></div>
+      <!-- Set 3 (duplicate for seamless) -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif" alt="" loading="lazy"></div>
+    </div>
+
+    <!-- ROW 2: remaining 10 images, tripled, moves LEFT on scroll -->
+    <div class="samples-row" id="samples-row-2">
+      <!-- Set 1 -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif" alt="Sample site 12" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif" alt="Sample site 13" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif" alt="Sample site 14" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif" alt="Sample site 15" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif" alt="Sample site 16" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif" alt="Sample site 17" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif" alt="Sample site 18" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif" alt="Sample site 19" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif" alt="Sample site 20" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif" alt="Sample site 21" loading="lazy"></div>
+      <!-- Set 2 -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif" alt="" loading="lazy"></div>
+      <!-- Set 3 -->
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif" alt="" loading="lazy"></div>
+      <div class="sample-tile"><img src="https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: PRODUCT / SERVICES (5 alternating image + text blocks)
+       UPDATE: Images, headers, feature text, button links
+       Images use light scroll-triggered entrance animation
+       ============================================================ -->
+  <section class="section product-section" id="product">
+    <div class="container">
+      <div class="section-header">
+        <h2>What You Get</h2>
+        <p>Everything you need. Nothing you don't.</p>
+      </div>
+
+      <!-- PRODUCT BLOCK 1: Image Left, Text Right -->
+      <div class="product-block">
+        <div class="product-image">
+          <!-- UPDATE IMAGE SRC -->
+          <img src="https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif" alt="Product feature 1" loading="lazy">
+        </div>
+        <div class="product-text">
+          <!-- UPDATE HEADER -->
+          <h3>A Website That Works for You</h3>
+          <!-- UPDATE SUB HEADER -->
+          <p class="subhead">Built to be simple, clear, and easy for your customers to use.</p>
+          <ul class="feature-list">
+            <!-- UPDATE EACH FEATURE: emoji, bold text, sub text -->
+            <li>
+              <span class="emoji">📱</span>
+              <div class="feature-body">
+                <strong>Works on every phone</strong>
+                <span>Looks great on big screens and small phones alike.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">⚡</span>
+              <div class="feature-body">
+                <strong>Loads fast</strong>
+                <span>No waiting around. Your site opens quickly.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">🔍</span>
+              <div class="feature-body">
+                <strong>Easy to find online</strong>
+                <span>Set up so people can discover your business.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">🛠️</span>
+              <div class="feature-body">
+                <strong>Simple to update</strong>
+                <span>Change text or photos without calling a tech person.</span>
+              </div>
+            </li>
+          </ul>
+          <!-- UPDATE BUTTON LINK -->
+          <a href="#contact" class="btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT BLOCK 2: Image Right, Text Left -->
+      <div class="product-block reverse">
+        <div class="product-image">
+          <img src="https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif" alt="Product feature 2" loading="lazy">
+        </div>
+        <div class="product-text">
+          <h3>Built Around Your Business</h3>
+          <p class="subhead">We start with what you do every day — not complicated tech talk.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="emoji">👷</span>
+              <div class="feature-body">
+                <strong>Made for trades & service pros</strong>
+                <span>Designed for the way you actually work.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📞</span>
+              <div class="feature-body">
+                <strong>Clear contact options</strong>
+                <span>Big buttons so customers can call or email easily.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📸</span>
+              <div class="feature-body">
+                <strong>Show your real work</strong>
+                <span>Gallery space for photos of jobs you've done.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">⭐</span>
+              <div class="feature-body">
+                <strong>Reviews front and center</strong>
+                <span>Let happy customers speak for you.</span>
+              </div>
+            </li>
+          </ul>
+          <a href="#contact" class="btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT BLOCK 3: Image Left, Text Right -->
+      <div class="product-block">
+        <div class="product-image">
+          <img src="https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif" alt="Product feature 3" loading="lazy">
+        </div>
+        <div class="product-text">
+          <h3>No Tech Headaches</h3>
+          <p class="subhead">We handle the hard parts so you can focus on your work.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="emoji">🔒</span>
+              <div class="feature-body">
+                <strong>Secure and reliable</strong>
+                <span>Your site stays up and protected.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📧</span>
+              <div class="feature-body">
+                <strong>Professional email</strong>
+                <span>Look official with an email that matches your business name.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">🗺️</span>
+              <div class="feature-body">
+                <strong>Maps & directions</strong>
+                <span>Customers can find you without guessing.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">💬</span>
+              <div class="feature-body">
+                <strong>Support when you need it</strong>
+                <span>Real people ready to help if something comes up.</span>
+              </div>
+            </li>
+          </ul>
+          <a href="#contact" class="btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT BLOCK 4: Image Right, Text Left -->
+      <div class="product-block reverse">
+        <div class="product-image">
+          <img src="https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif" alt="Product feature 4" loading="lazy">
+        </div>
+        <div class="product-text">
+          <h3>Done in Days, Not Months</h3>
+          <p class="subhead">Most sites are ready in about a week. No long waiting.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="emoji">⏱️</span>
+              <div class="feature-body">
+                <strong>Fast turnaround</strong>
+                <span>Typically 3–5 days from start to finish.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📋</span>
+              <div class="feature-body">
+                <strong>Simple onboarding</strong>
+                <span>A short form — about 5 minutes of your time.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">🎥</span>
+              <div class="feature-body">
+                <strong>Video walkthrough included</strong>
+                <span>We show you exactly how everything works.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">✅</span>
+              <div class="feature-body">
+                <strong>No surprises</strong>
+                <span>Clear pricing. Clear timeline. Clear results.</span>
+              </div>
+            </li>
+          </ul>
+          <a href="#contact" class="btn">Learn More</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT BLOCK 5: Image Left, Text Right -->
+      <div class="product-block">
+        <div class="product-image">
+          <img src="https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif" alt="Product feature 5" loading="lazy">
+        </div>
+        <div class="product-text">
+          <h3>Built for How People Actually Search</h3>
+          <p class="subhead">Your customers are online. Make sure they can find you.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="emoji">🌐</span>
+              <div class="feature-body">
+                <strong>Search-friendly setup</strong>
+                <span>Helps Google understand what you do.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📍</span>
+              <div class="feature-body">
+                <strong>Local focus</strong>
+                <span>Great for serving customers in your area.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">📈</span>
+              <div class="feature-body">
+                <strong>Room to grow</strong>
+                <span>Easy to add pages or features later if you need them.</span>
+              </div>
+            </li>
+            <li>
+              <span class="emoji">🤝</span>
+              <div class="feature-body">
+                <strong>We stay in touch</strong>
+                <span>You're not left guessing after launch.</span>
+              </div>
+            </li>
+          </ul>
+          <a href="#contact" class="btn">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: BEFORE & AFTER (not in main menu)
+       UPDATE: Before image, After image
+       ============================================================ -->
+  <section class="before-after" id="before-after">
+    <div class="container">
+      <div class="before-after-header">
+        <h2>Before and After</h2>
+      </div>
+      <div class="ba-wrapper" id="ba-slider">
+        <div class="ba-after">
+          <!-- UPDATE AFTER IMAGE -->
+          <img src="https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif" alt="After" draggable="false">
+        </div>
+        <div class="ba-before" id="ba-before">
+          <!-- UPDATE BEFORE IMAGE -->
+          <img src="https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif" alt="Before" draggable="false">
+        </div>
+        <div class="ba-label ba-label-before">Before</div>
+        <div class="ba-label ba-label-after">After</div>
+        <div class="ba-handle" id="ba-handle">
+          <div class="ba-handle-circle">⟷</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: TICKER
+       UPDATE: Text items below. Change speed/gap in CSS (.ticker-track animation & .ticker-item padding)
+       ============================================================ -->
+  <div class="ticker-section">
+    <div class="ticker-track">
+      <!-- First set -->
+      <div class="ticker-item"><span>✓</span> Trusted by 200+ businesses</div>
+      <div class="ticker-item"><span>✓</span> Average 4-day delivery</div>
+      <div class="ticker-item"><span>✓</span> No long-term contracts</div>
+      <div class="ticker-item"><span>✓</span> Built for real working people</div>
+      <div class="ticker-item"><span>✓</span> Clear pricing, no surprises</div>
+      <div class="ticker-item"><span>✓</span> Support after launch</div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="ticker-item"><span>✓</span> Trusted by 200+ businesses</div>
+      <div class="ticker-item"><span>✓</span> Average 4-day delivery</div>
+      <div class="ticker-item"><span>✓</span> No long-term contracts</div>
+      <div class="ticker-item"><span>✓</span> Built for real working people</div>
+      <div class="ticker-item"><span>✓</span> Clear pricing, no surprises</div>
+      <div class="ticker-item"><span>✓</span> Support after launch</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION: SHORT-CTA (High conversion call to action)
+       Redesigned card with Limited Time Offer badge
+       UPDATE: Headline, offer text, VSL link
+       ============================================================ -->
+  <section class="short-cta" id="short-cta">
+    <div class="short-cta-inner">
+      <!-- Small secondary accent badge -->
+      <div class="short-cta-badge">Limited Time Offer</div>
+
+      <!-- UPDATE HEADLINE -->
+      <h2>Have you heard enough? Ready to move forward?</h2>
+      <!-- UPDATE OFFER LINE -->
+      <p class="offer">Watch our short 3-minute video explaining exactly how this works.<br class="hidden-md"> Special pricing is about to end soon!</p>
+      
+      <!-- UPDATE VSL LINK HERE -->
+      <a href="https://your-vsl-link.com" target="_self" class="btn">
+        Watch The Video &amp; Learn More ➔
+      </a>
+      <p class="trust">
+        <span class="lock">🔒</span> Safe, Secure, &amp; Guaranteed
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: TESTIMONIALS
+       12 cards, auto-advance every 3 seconds, show 3 at a time
+       UPDATE: Stars, quote text, name, role, avatar images
+       CHANGE SPEED: intervalMs in JS below
+       CHANGE GAP: .testimonial-track gap in CSS
+       ============================================================ -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>The proof is in the pudding...</h2>
+        <p>Let's see what our clients have to say</p>
+      </div>
+    </div>
+    <div class="testimonial-viewport">
+      <div class="testimonial-track" id="testimonial-track">
+        <!-- TESTIMONIAL 1 - UPDATE ALL FIELDS -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"They built my site in under a week. My phone started ringing more within days. Simple process, no headaches."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=12" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Robert M.</div>
+              <div class="testimonial-role">Plumbing Contractor</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I'm not good with computers. They made it easy. Now customers find me online and book jobs."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=33" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">James T.</div>
+              <div class="testimonial-role">HVAC Owner</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Clear pricing, fast delivery, and the site looks professional. Exactly what I needed."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=53" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">William R.</div>
+              <div class="testimonial-role">Electrician</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 4 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I was skeptical at first. Now I recommend them to every contractor I know."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=60" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Michael S.</div>
+              <div class="testimonial-role">General Contractor</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 5 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The walkthrough video was a big help. I understood everything without feeling lost."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=68" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">David K.</div>
+              <div class="testimonial-role">Landscaping</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 6 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Finally a website that matches the quality of my work. Customers notice the difference."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=11" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Thomas H.</div>
+              <div class="testimonial-role">Roofing</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 7 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"No jargon, no runaround. They did what they said they would, on time."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=15" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Charles B.</div>
+              <div class="testimonial-role">Painting Contractor</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 8 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"My old site was a mess. This one is clean and easy for people my age to use too."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=57" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">George P.</div>
+              <div class="testimonial-role">Auto Repair</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 9 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"They listened. The site feels like my business, not some generic template."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=70" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Frank L.</div>
+              <div class="testimonial-role">Carpentry</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 10 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best decision I made for the business this year. Worth every dollar."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=14" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Edward N.</div>
+              <div class="testimonial-role">Concrete Work</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 11 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Simple process from start to finish. I didn't have to figure anything out myself."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=52" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Richard W.</div>
+              <div class="testimonial-role">Fence Installation</div>
+            </div>
+          </div>
+        </div>
+        <!-- TESTIMONIAL 12 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Professional looking site without the professional price tag stress. Highly recommend."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/96?img=8" alt="" loading="lazy">
+            <div>
+              <div class="testimonial-name">Joseph C.</div>
+              <div class="testimonial-role">Handyman Services</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: AUDIENCE
+       Two-row auto-scrolling carousels
+       UPDATE: Images and labels. Change speed/gap in CSS animations & gap
+       ============================================================ -->
+  <section class="audience section" id="audience">
+    <div class="container">
+      <div class="section-header">
+        <h2>Serving all these trades and more...</h2>
+      </div>
+    </div>
+
+    <!-- TOP ROW - slides LEFT -->
+    <div class="audience-row audience-row-top">
+      <!-- 12 items + 12 duplicates for seamless loop -->
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Plumbing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Electrical</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">HVAC</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1632778147019-3f4096f88953?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Roofing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Landscaping</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Construction</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Painting</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Auto Repair</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Cleaning</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Carpentry</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Concrete</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Handyman</div></div>
+      <!-- Duplicates -->
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Plumbing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Electrical</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">HVAC</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1632778147019-3f4096f88953?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Roofing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Landscaping</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Construction</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Painting</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Auto Repair</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Cleaning</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Carpentry</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Concrete</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Handyman</div></div>
+    </div>
+
+    <!-- BOTTOM ROW - slides RIGHT -->
+    <div class="audience-row audience-row-bottom">
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Fencing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Flooring</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Windows</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Siding</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Bathrooms</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Kitchens</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Remodeling</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1598301257982-0cf01499abb0?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Pest Control</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Security</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Consulting</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1450101499163-c8848c509772?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Legal Services</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Accounting</div></div>
+      <!-- Duplicates -->
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Fencing</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Flooring</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Windows</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Siding</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Bathrooms</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Kitchens</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Remodeling</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1598301257982-0cf01499abb0?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Pest Control</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Security</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Consulting</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1450101499163-c8848c509772?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Legal Services</div></div>
+      <div class="audience-item"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop" alt="" loading="lazy"><div class="label">Accounting</div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: ABOUT US (Where we're headed - timeline)
+       UPDATE: Titles and descriptions for NOW / NEXT / THEN
+       ============================================================ -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>Where we're <span class="accent">headed.</span></h2>
+      </div>
+      <div class="about-timeline">
+        <!-- NOW -->
+        <div class="about-step-item is-now">
+          <div class="about-step-label">NOW</div>
+          <div class="about-step-title">Core development</div>
+          <p class="about-step-desc">Building the foundation. Assembling the team. Defining the visual language.</p>
+        </div>
+        <!-- NEXT -->
+        <div class="about-step-item">
+          <div class="about-step-label">NEXT</div>
+          <div class="about-step-title">First visual output</div>
+          <p class="about-step-desc">Short-form proofs. Visual tests. Public signals that establish the aesthetic.</p>
+        </div>
+        <!-- THEN -->
+        <div class="about-step-item">
+          <div class="about-step-label">THEN</div>
+          <div class="about-step-title">Full production</div>
+          <p class="about-step-desc">The complete work. The reason all of this exists.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: FAQ
+       UPDATE: Questions and answers below. Only one open at a time.
+       ============================================================ -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <!-- FAQ 1 - UPDATE QUESTION & ANSWER -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How long does it take to get my website?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Most websites are completed in 3 to 5 days after you fill out the short onboarding form. We’ll give you a clear timeline when we start.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Do I need to know anything about computers?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              No. We keep everything simple. You’ll get a short video walkthrough so you know exactly how to use your new site. If you ever need help, just reach out.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How much does it cost?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Pricing is clear and upfront. Watch the short video for current options and any limited-time offers. There are no hidden fees or long-term contracts required.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I update the website myself later?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes. We set things up so basic changes (like text or photos) are straightforward. We’ll show you how during the walkthrough. For bigger changes, we’re happy to help.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What if I’m not happy with the result?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We work with you until it feels right. Our goal is a website you’re proud to show customers. Reach out anytime — real people answer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: CONTACT US (second CRO-style CTA)
+       UPDATE: Copy and button link (can be same or different VSL)
+       ============================================================ -->
+  <section class="contact-cta" id="contact">
+    <div class="contact-cta-inner">
+      <!-- UPDATE HEADLINE -->
+      <h2>Still Have Questions? Let’s Make It Simple.</h2>
+      <!-- UPDATE BODY COPY -->
+      <p>In one short video we’ll show you exactly how the process works, what you get, and what it costs — no sales pressure.</p>
+      <p class="highlight">Takes about 3 minutes. Built for busy people who value clarity.</p>
+      <!-- UPDATE BUTTON TEXT & LINK -->
+      <a href="https://example.com/vsl" class="btn">Watch the Short Video</a>
+      <p class="small-note">No signup required to watch. See if it’s the right fit for you.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: FOOTER
+       UPDATE: Logo, company name, email address for mailto
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <!-- UPDATE LOGO / NAME -->
+        <div class="logo-placeholder">YC</div>
+        <span>Your Company</span>
+      </div>
+      <!-- UPDATE EMAIL ADDRESS in the mailto: link below -->
+      <a href="mailto:hello@yourcompany.com" class="footer-email-btn">Contact Us</a>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SECTION: JAVASCRIPT
+       All interactive behavior labeled for easy editing
+       ============================================================ -->
+  <script>
+    /* ----------------------------------------------------------
+       1. MOBILE MENU TOGGLE
+       ---------------------------------------------------------- */
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('nav-mobile');
+    const header = document.getElementById('header');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile menu when a link is clicked
+    navMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Header shadow on scroll
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ----------------------------------------------------------
+       2. HERO MEDIA PAUSE ON SCROLL
+       Pauses (hides play state) when hero is less than ~50% visible.
+       Works with <img> GIFs (by swapping to static or just tracking)
+       and with real <video> elements if you switch later.
+       ---------------------------------------------------------- */
+    const hero = document.getElementById('hero');
+    const heroDesktop = document.getElementById('hero-desktop');
+    const heroMobile = document.getElementById('hero-mobile');
+
+    // If you later use real <video> tags, uncomment and adapt:
+    // function setHeroPlayState(shouldPlay) {
+    //   [heroDesktop, heroMobile].forEach(el => {
+    //     if (!el) return;
+    //     if (el.tagName === 'VIDEO') {
+    //       if (shouldPlay) el.play().catch(()=>{});
+    //       else el.pause();
+    //     }
+    //   });
+    // }
+
+    // For GIFs we can't truly pause, but we can stop decoding work
+    // by toggling a class or visibility if desired. Here we simply
+    // track visibility for future video support.
+    let heroPlaying = true;
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        // Pause when less than half the hero is visible
+        const shouldPlay = entry.intersectionRatio >= 0.5;
+        if (shouldPlay !== heroPlaying) {
+          heroPlaying = shouldPlay;
+          // setHeroPlayState(shouldPlay); // enable when using <video>
+        }
+      });
+    }, { threshold: [0, 0.5, 1] });
+    heroObserver.observe(hero);
+
+    /* ----------------------------------------------------------
+       3. SAMPLES – SCROLL-DRIVEN HORIZONTAL ROWS
+       offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3
+       Row 1 moves RIGHT: translateX(offset - 200)
+       Row 2 moves LEFT:  translateX(-(offset - 200))
+       ---------------------------------------------------------- */
+    const samplesSection = document.getElementById('samples');
+    const row1 = document.getElementById('samples-row-1');
+    const row2 = document.getElementById('samples-row-2');
+
+    function updateSamplesScroll() {
+      if (!samplesSection || !row1 || !row2) return;
+      const rect = samplesSection.getBoundingClientRect();
+      const sectionTop = window.scrollY + rect.top;
+      const offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+      row1.style.transform = `translateX(${offset - 200}px)`;
+      row2.style.transform = `translateX(${-(offset - 200)}px)`;
+    }
+    window.addEventListener('scroll', updateSamplesScroll, { passive: true });
+    window.addEventListener('resize', updateSamplesScroll, { passive: true });
+    updateSamplesScroll();
+
+    /* ----------------------------------------------------------
+       4. BEFORE / AFTER SLIDER
+       Drag or touch to compare
+       ---------------------------------------------------------- */
+    const baWrapper = document.getElementById('ba-slider');
+    const baBefore = document.getElementById('ba-before');
+    const baHandle = document.getElementById('ba-handle');
+    let isDragging = false;
+
+    function setBAPosition(clientX) {
+      const rect = baWrapper.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(0, Math.min(x, rect.width));
+      const percent = (x / rect.width) * 100;
+      baBefore.style.width = percent + '%';
+      baHandle.style.left = percent + '%';
+    }
+
+    baHandle.addEventListener('mousedown', (e) => { isDragging = true; e.preventDefault(); });
+    baWrapper.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.ba-handle') || e.target === baWrapper || e.target.closest('.ba-before') || e.target.closest('.ba-after')) {
+        isDragging = true;
+        setBAPosition(e.clientX);
+      }
+    });
+    window.addEventListener('mousemove', (e) => { if (isDragging) setBAPosition(e.clientX); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+
+    // Touch support
+    baWrapper.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      setBAPosition(e.touches[0].clientX);
+    }, { passive: true });
+    baWrapper.addEventListener('touchmove', (e) => {
+      if (isDragging) setBAPosition(e.touches[0].clientX);
+    }, { passive: true });
+    baWrapper.addEventListener('touchend', () => { isDragging = false; });
+
+    /* ----------------------------------------------------------
+       5. TESTIMONIALS AUTO-CAROUSEL
+       Advances one card every 3 seconds. Shows ~3 at a time.
+       CHANGE SPEED: intervalMs below (3000 = 3 seconds)
+       ---------------------------------------------------------- */
+    const testimonialTrack = document.getElementById('testimonial-track');
+    const testimonialCards = testimonialTrack ? testimonialTrack.querySelectorAll('.testimonial-card') : [];
+    let testimonialIndex = 0;
+    const intervalMs = 3000; // <-- CHANGE TESTIMONIAL SPEED HERE (milliseconds)
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 900) return 2;
+      return 3;
+    }
+
+    function updateTestimonialPosition() {
+      if (!testimonialTrack || testimonialCards.length === 0) return;
+      const card = testimonialCards[0];
+      const style = getComputedStyle(testimonialTrack);
+      const gap = parseFloat(style.gap) || 24;
+      const cardWidth = card.offsetWidth + gap;
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, testimonialCards.length - visible);
+      if (testimonialIndex > maxIndex) testimonialIndex = 0;
+      testimonialTrack.style.transform = `translateX(-${testimonialIndex * cardWidth}px)`;
+    }
+
+    function nextTestimonial() {
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, testimonialCards.length - visible);
+      testimonialIndex = testimonialIndex >= maxIndex ? 0 : testimonialIndex + 1;
+      updateTestimonialPosition();
+    }
+
+    let testimonialTimer = setInterval(nextTestimonial, intervalMs);
+    window.addEventListener('resize', () => {
+      testimonialIndex = 0;
+      updateTestimonialPosition();
+    });
+    updateTestimonialPosition();
+
+    /* ----------------------------------------------------------
+       6. FAQ ACCORDION – only one open at a time
+       ---------------------------------------------------------- */
+    const faqList = document.getElementById('faq-list');
+    if (faqList) {
+      faqList.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+          // Close all
+          faqList.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+          // Open clicked if it was closed
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    /* ----------------------------------------------------------
+       7. SMOOTH OFFSET FOR FIXED HEADER when clicking nav links
+       ---------------------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const id = this.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = header.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ----------------------------------------------------------
+       8. PRODUCT / SERVICES – light scroll-in animation for images
+       Very lightweight: IntersectionObserver + CSS transition only
+       ---------------------------------------------------------- */
+    const productImages = document.querySelectorAll('.product-image');
+    if (productImages.length && 'IntersectionObserver' in window) {
+      const imgObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            // Unobserve after first reveal for minimal ongoing cost
+            imgObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+      productImages.forEach(img => imgObserver.observe(img));
+    } else {
+      // Fallback: show immediately if no IntersectionObserver
+      productImages.forEach(img => img.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
